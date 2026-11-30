@@ -46,7 +46,7 @@ About **350 new question types** in all, each with hints, a worked method and an
   Stuart's LinkedIn trailer is kept as the second video.
 - **LinkedIn post:** written as a follow-up to "I'm a terrible maths teacher, so I vibe-coded my son an 11+ app",
   calling for testers and saying plainly that none of this has been tried with children or checked by a teacher
-  (text at the end of this page). Not yet posted.
+  (text at the end of this page). Posted 30 Nov 2026.
 - **Exam watch** (the automated agent) now also checks the SATs, times-tables check and every GCSE board's pages.
 - **Shared lessons** 94–95 (in stuartokin.github.io) for the other repos.
 
@@ -72,7 +72,7 @@ About **350 new question types** in all, each with hints, a worked method and an
 
 ## Next
 
-1. Stuart posts the LinkedIn call for testers.
+1. ~~Stuart posts the LinkedIn call for testers~~ — posted 30 Nov 2026 with six square pictures (cover, Year 1, SATs, GCSE, light theme, Customise; made with a one-off Playwright script like the hub demo). Watch the comments for testers' reports.
 2. Fix what testers report before adding anything new.
 3. Check the board facts above.
 4. Later (future plans): A level Maths and Further Maths; an English version.

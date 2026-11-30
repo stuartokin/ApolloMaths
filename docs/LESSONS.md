@@ -129,3 +129,7 @@ From building Apollo's Maths Missions (Nov 2026). Starlane-specific lessons are 
     Use the separate properties, and look at a screenshot.
 54. **A random-mix check needs headroom.** The SATs mix check (≥ 240 of 400) sat on its average (~242) and failed by
     chance in the 2.90 run. Set thresholds well below the usual value (now 220) and re-run a failure before chasing it.
+55. **LinkedIn: a repost or a link preview leaves no room for pictures.** "Repost with your thoughts" can't carry media,
+    and the post box hides its picture button once a link preview is attached (and the box opened from the profile
+    page may have none). Start from Home → Media, add the pictures, then paste the text; put extra links in the first
+    comment. Pictures and a video can't go in the same post.

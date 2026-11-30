@@ -97,7 +97,7 @@ The whole key stages / SATs / GCSE programme (2.83–2.90) is written up in `doc
 ## Testing first (27 Nov 2026)
 
 - None of 2.83–2.89 (Years 1–9, SATs, times-tables check, GCSE, senior look) has been tried by real children or
-  checked by a maths teacher. Stuart has called for testers on LinkedIn (27 Nov 2026). Fix what testers report
+  checked by a maths teacher. Stuart posted the call for testers on LinkedIn on 30 Nov 2026 (six pictures; the original article linked in the first comment). Fix what testers report
   before new content. Board facts still to check against the boards' own pages: CCEA timings, the WJEC
   Intermediate tier, Cambridge IGCSE durations.
 - Stuart's first try (27 Nov 2026, Fold): new GCSE player got the children's Locker Room, and no minus on the keypad —
