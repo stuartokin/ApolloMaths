@@ -211,7 +211,16 @@ Arcade site shows ◀ Back (→ `exit()`), drops its off-site links, and with `a
 games (no AI versions or log; its `play.html` refuses an AI game by address). `allowAI` is the per-player arcade
 setting `retroAI` (Admin → Rules; default on; admin play always allows). Play time counts like Starlane; since 2.91
 the time tracker counts `view==='remote'` (Starlane and Retro Arcade) as game time. Game controllers are handled
-inside the Retro Arcade and Starlane sites (their repos' docs); nothing here reads a controller. The built-in copies
+inside the Retro Arcade and Starlane sites (their repos' docs).
+
+**Game controller in the built-in games** (2.92, `gp*` in `js/arcade.js`): `gpStart()` on `open()` runs a
+`requestAnimationFrame` loop while the arcade is open. In `view==='game'` the game loop calls `gpGame()`, which fills
+`gp` (or `gpP[0/1]` for two players at once) that `inp()`/`inpP()` OR in with keys and touch: stick/D-pad = l r u d,
+A = f, B/X/Y = b, START = pause. In menus and cards (`menu`, `over`) `gpMenu()` moves a yellow box
+(`.arc-padfocus`, css/app.css) to the nearest button in the pushed direction, A clicks (with no box: ▶️ Play / Play
+again), B clicks `[data-arc=menu]`. The box is remembered by `data-game`/`data-arc`/… so it survives the menu redraw;
+it resets on a view change, and buttons held across a view change are ignored until released. `view==='remote'`
+is left to Starlane and the Retro Arcade. Test hook `Arcade._pad()`; suite `tests/test_gamepad.py`. The built-in copies
 of the 11 games stay as they are (Stuart, 11 Dec 2026). Both sites share this origin, so they share
 `localStorage`: Retro Arcade keys start `retro`.
 

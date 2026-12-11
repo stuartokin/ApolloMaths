@@ -3,6 +3,12 @@
 Plain-English summary of each release. The technical detail of every version is in the README's changelog
 (`- **vX.Y:**` lines), and the in-app version history is `versionHistory` in `js/data/help.js`.
 
+## 2.92 — 11 December 2026
+- **Game controller in the Secret Arcade's own games** (Stuart found the controller did nothing in them): left stick
+  or D-pad moves, A fires, B / X / Y is the extra button, START pauses. Two players at once: one controller each.
+- **Menus and end cards**: the D-pad moves a yellow box over the buttons, A presses it, B goes back to the games.
+  A button still held when a game starts does nothing until it is let go.
+
 ## 2.91 — 11 December 2026
 - **Retro Arcade in the Secret Arcade**: a new 👾 tile opens the Retro Arcade site full screen, with the original
   games and the AI-enhanced versions (and any new games the AI makes later). ◀ Back returns to the arcade menu. The

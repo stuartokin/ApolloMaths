@@ -1,7 +1,20 @@
 {
- "version": "2.91",
+ "version": "2.92",
  "date": "11 December 2026",
  "releases": [
+  {
+   "v": "2.92",
+   "date": "11 December 2026",
+   "kids": [
+    "🎮 Game controllers now work in all the Secret Arcade games: move with the stick or D-pad, A to fire, START to pause, and the D-pad and A choose games in the menu"
+   ],
+   "tags": [
+    "new"
+   ],
+   "items": [
+    "🎮 Game controller in the built-in arcade: left stick or D-pad moves, A fires, B / X / Y is the extra button, START pauses (two players at once: one controller each). In the menus and end cards the D-pad moves a yellow box over the buttons, A presses and B goes back to the games. Starlane and the Retro Arcade read the controller themselves."
+   ]
+  },
   {
    "v": "2.91",
    "date": "11 December 2026",
@@ -148,18 +161,6 @@
     "🏆 SATs Paper 1 mock: 36 arithmetic questions in 30 minutes, scored in marks (long multiplication and long division are worth 2, as in the real paper).",
     "📅 Grown-ups → Plan: a School year picker (questions taught after that year are held back) and, for Year 6 children, “➕ Add KS2 SATs — 13 May 2027”. Key dates now include the SATs maths days, results and the Year 4 times-tables check.",
     "🔧 Fix: a 50-question 11+ mock was saved as out of 40 when progress was reopened."
-   ]
-  },
-  {
-   "v": "2.82",
-   "date": "15 November 2026",
-   "kids": [],
-   "tags": [
-    "parents",
-    "fix"
-   ],
-   "items": [
-    "🎯 Focus areas follow the exam automatically — when the app opens and whenever the exam changes — until a grown-up chooses their own in Grown-ups → Focus areas. The Focus areas tab says which it is, and “↺ Follow the exam again” goes back to automatic."
    ]
   }
  ]

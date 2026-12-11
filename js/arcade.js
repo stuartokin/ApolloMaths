@@ -18,10 +18,10 @@ const Arcade=(()=>{
  const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
  // A quick tap (pressed and released between two frames) is remembered until the game has seen it.
  const KEYMAP={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d',' ':'f',Enter:'f',b:'b',B:'b',x:'b',X:'b',Shift:'b'};
- const inp=()=>({l:!!(keys.ArrowLeft||keys.a||keys.A||pad.l||latch.l),r:!!(keys.ArrowRight||keys.d||keys.D||pad.r||latch.r),u:!!(keys.ArrowUp||keys.w||keys.W||pad.u||latch.u),d:!!(keys.ArrowDown||keys.s||keys.S||pad.d||latch.d),f:!!(keys[' ']||keys.Enter||pad.f||latch.f),b:!!(keys.b||keys.B||keys.x||keys.X||keys.Shift||pad.b||latch.b)});
+ const inp=()=>({l:!!(keys.ArrowLeft||keys.a||keys.A||pad.l||latch.l||gp.l),r:!!(keys.ArrowRight||keys.d||keys.D||pad.r||latch.r||gp.r),u:!!(keys.ArrowUp||keys.w||keys.W||pad.u||latch.u||gp.u),d:!!(keys.ArrowDown||keys.s||keys.S||pad.d||latch.d||gp.d),f:!!(keys[' ']||keys.Enter||pad.f||latch.f||gp.f),b:!!(keys.b||keys.B||keys.x||keys.X||keys.Shift||pad.b||latch.b||gp.b)});
  // Two players at once: P1 = W A S D + Space (Q = extra), P2 = arrow keys + Enter (Shift = extra). Each has their own touch buttons too.
  const K2={w:[0,'u'],W:[0,'u'],a:[0,'l'],A:[0,'l'],s:[0,'d'],S:[0,'d'],d:[0,'r'],D:[0,'r'],' ':[0,'f'],q:[0,'b'],Q:[0,'b'],ArrowUp:[1,'u'],ArrowLeft:[1,'l'],ArrowDown:[1,'d'],ArrowRight:[1,'r'],Enter:[1,'f'],Shift:[1,'b'],'/':[1,'b']};
- const inpP=i=>{const k=keysP[i],p=padP[i],l=latchP[i];return{l:!!(k.l||p.l||l.l),r:!!(k.r||p.r||l.r),u:!!(k.u||p.u||l.u),d:!!(k.d||p.d||l.d),f:!!(k.f||p.f||l.f),b:!!(k.b||p.b||l.b)};};
+ const inpP=i=>{const k=keysP[i],p=padP[i],l=latchP[i],g=gpP[i]||{};return{l:!!(k.l||p.l||l.l||g.l),r:!!(k.r||p.r||l.r||g.r),u:!!(k.u||p.u||l.u||g.u),d:!!(k.d||p.d||l.d||g.d),f:!!(k.f||p.f||l.f||g.f),b:!!(k.b||p.b||l.b||g.b)};};
  const sim2=()=>mp&&mp.mode==='sim';
  const modeOf=id=>{const t=(GAME_LIST.find(g=>g.id===id)||{}).two;return t==='sim'?'sim':t==='none'?'none':'turns';};
  // Top-5 high-score table per game (names and dates), saved with the player's progress.
@@ -36,7 +36,40 @@ const Arcade=(()=>{
   if(sim2()){get('arcHud').innerHTML=mp.names.map((n,i)=>`<span class="hp${i+1}">${esc(n)} <b>${(game.scores[i]||0).toLocaleString('en-GB')}</b> ${'❤️'.repeat(Math.max(0,Math.min(5,(game.livesArr||[])[i]||0)))}</span>`).join('')+tm;return;}
   if(mp){get('arcHud').innerHTML=`<span class="hp${mp.turn}">🎮 ${esc(mp.names[mp.turn-1])}</span><span>Score <b>${game.score.toLocaleString('en-GB')}</b></span>${mp.turn===2?`<span>(${esc(mp.names[0])}: ${(mp.scores[0]||0).toLocaleString('en-GB')})</span>`:''}<span>${'❤️'.repeat(Math.max(0,Math.min(6,game.lives)))||'💔'}</span>`+tm;return;}
   get('arcHud').innerHTML=`<span>Score <b>${game.score.toLocaleString('en-GB')}</b></span><span>${game.levelName} <b>${game.level}</b></span><span>${'❤️'.repeat(Math.max(0,Math.min(6,game.lives)))||'💔'}</span><span class="${!admin&&cap-played<60?'arc-low':''}">⏱️ <b>${admin?'∞':fmt(cap-played)}</b></span>`;}
- function loop(t){if(view!=='game'){raf=0;return;}const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+ // ---- game controller (Dec 2026): standard-mapping pads through the Gamepad API ----
+ // Games: left stick or D-pad moves, A fires, B / X / Y = the extra button, START pauses (two players at once: one
+ // pad each). Menus and cards: D-pad or stick moves a yellow box over the buttons, A presses, B = back.
+ // Starlane and the Retro Arcade read the controller themselves (view 'remote'), so this stays out of their way.
+ let gp={},gpP=[{},{}],gpPrev=[[],[]],gpBlock=[new Set(),new Set()],gpView='',gpRaf=0,gpFocus=null,gpRep={k:'',t:0};
+ function gpRead(){try{return [...(navigator.getGamepads?navigator.getGamepads():[])].filter(p=>p&&p.connected);}catch(e){return[];}}
+ function gpState(p){const B=i=>!!(p.buttons[i]&&(p.buttons[i].pressed||p.buttons[i].value>.5)),ax=i=>+p.axes[i]||0,dz=.45;
+  return{l:B(14)||ax(0)<-dz,r:B(15)||ax(0)>dz,u:B(12)||ax(1)<-dz,d:B(13)||ax(1)>dz,f:B(0),b:B(1)||B(2)||B(3),start:B(9),btn:p.buttons.map((_,i)=>B(i))};}
+ function gpEdges(i,st){const prev=gpPrev[i]||[],blk=gpBlock[i];st.btn.forEach((on,b)=>{if(!on)blk.delete(b);});const e=st.btn.map((on,b)=>on&&!prev[b]&&!blk.has(b));gpPrev[i]=st.btn;return e;}
+ function gpGame(){const P=gpRead();gp={};gpP=[{},{}];if(!P.length)return;
+  P.slice(0,sim2()?2:1).forEach((p,i)=>{const st=gpState(p),e=gpEdges(i,st),held={};['l','r','u','d','f','b'].forEach(k=>{held[k]=st[k]&&!(k==='f'?gpBlock[i].has(0):k==='b'&&[1,2,3].some(b=>gpBlock[i].has(b)));});
+   if(sim2())gpP[i]=held;else gp=held;if(e[9]){if(game&&game.onPause)game.onPause();else{paused=!paused;const b=dlg().querySelector('[data-arc="pause"]');if(b)b.textContent=paused?'▶️ Play':'⏸️ Pause';}}});}
+ const gpBtns=()=>[...get('arcBody').querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent);
+ const gpKey=b=>b.dataset.game?'g:'+b.dataset.game:b.dataset.arc?'a:'+b.dataset.arc:b.dataset.theme?'t:'+b.dataset.theme:b.dataset.pl?'p:'+b.dataset.pl:'x:'+b.textContent.trim().slice(0,20);
+ function gpCur(){const L=gpBtns();return gpFocus&&L.find(b=>gpKey(b)===gpFocus)||null;}
+ function gpMark(b){dlg().querySelectorAll('.arc-padfocus').forEach(x=>x!==b&&x.classList.remove('arc-padfocus'));if(!b)return;gpFocus=gpKey(b);b.classList.add('arc-padfocus');try{b.focus({preventScroll:true});}catch(e){}b.scrollIntoView({block:'nearest'});}
+ const gpDef=L=>L.find(b=>['start','again','turn2'].includes(b.dataset.arc))||L.find(b=>b.classList.contains('primary'))||L[0];
+ function gpMove(dx,dy){const L=gpBtns();if(!L.length)return;const cur=gpCur();
+  if(!cur){gpMark(gpDef(L));return;}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
+  for(const b of L){if(b===cur)continue;const q=b.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,along=x*dx+y*dy;if(along<=4)continue;const d=along+2.5*Math.abs(x*dy+y*dx);if(d<bd){bd=d;best=b;}}
+  if(best)gpMark(best);}
+ function gpMenu(){const P=gpRead();if(!P.length)return;const st=gpState(P[0]),e=gpEdges(0,st),cur=gpCur();
+  if(cur&&!cur.classList.contains('arc-padfocus'))gpMark(cur);
+  const dir=st.l?'l':st.r?'r':st.u?'u':st.d?'d':'',now=performance.now();
+  if(dir&&(dir!==gpRep.k||now>gpRep.t)){gpRep={k:dir,t:now+(dir!==gpRep.k?380:150)};gpMove(dir==='l'?-1:dir==='r'?1:0,dir==='u'?-1:dir==='d'?1:0);}else if(!dir)gpRep={k:'',t:0};
+  if(e[0]){const b=gpCur()||gpDef(gpBtns());if(b){gpMark(b);b.click();}}
+  else if(e[1]){const b=dlg().querySelector('[data-arc="menu"]');if(b)b.click();}}
+ function gpLoop(){gpRaf=0;if(!arcadeOpen)return;
+  if(view!==gpView){if(gpView)gpFocus=null;gpView=view;gpRead().slice(0,2).forEach((p,i)=>{gpBlock[i]=new Set(gpState(p).btn.map((on,b)=>on?b:-1).filter(b=>b>=0));gpPrev[i]=[];});if(view!=='game'){gp={};gpP=[{},{}];}}
+  if(view!=='game'&&view!=='remote'&&document.visibilityState==='visible')gpMenu();
+  gpRaf=requestAnimationFrame(gpLoop);}
+ function gpStart(){gpView='';gpFocus=null;if(!gpRaf)gpRaf=requestAnimationFrame(gpLoop);}
+ function loop(t){if(view!=='game'){raf=0;return;}const dt=Math.min(.05,(t-(last||t))/1000);last=t;gpGame();
   if(!paused&&document.visibilityState==='visible'){if(!game.intro&&!game.paused)played+=dt;if(sim2()){game.update(dt,inpP(0),inpP(1));latchP=[{},{}];}else game.update(dt,inp());latch={};if(game.over){finish('gameover');return;}if(!admin&&played>=cap){finish('time');return;}}
   ctx.save();ctx.scale(cv.width/game.W,cv.height/game.H);game.render(ctx);if(['pinball','blocks'].includes(gameId)&&lookOf(gameId)==='player'&&typeof AVH==='function')AVH({avatar:avImg,themeCol:(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim()},ctx,game.W-34,game.H-38,44);
   if(paused){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,game.W,game.H);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 34px monospace';ctx.fillText('PAUSED',game.W/2,game.H/2);ctx.font='14px monospace';ctx.fillText('Tap ▶ Play or press P',game.W/2,game.H/2+30);}
@@ -52,7 +85,7 @@ const Arcade=(()=>{
    ${!REMOTE_GAMES.includes(gameId)?`<div class="arc-themes"><button class="arc-theme${t==='player'?' on':''}" data-theme="player" type="button"><span>🧍${typeof Student!=='undefined'&&Student.themeEm?Student.themeEm():'⚽'}</span><b>My player</b></button><button class="arc-theme classic${t==='classic'?' on':''}" data-theme="classic" type="button"><span>👾</span><b>Classic</b></button></div>`:''}
    ${playersHTML()}
    <div class="actions" style="justify-content:center"><button class="primary" data-arc="start" type="button">▶️ Play ${GAME_LIST.find(g=>g.id===gameId).name}${stats.arcade.twoP.on&&modeOf(gameId)!=='none'?' (2 players)':''}</button><button class="ghost" data-arc="mute" type="button">${stats.arcade.mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="ghost" data-arc="full" type="button" id="arcFullBtn">${dlg().classList.contains('arc-full')?'🗗 Exit full screen':'⛶ Full screen'}</button><button class="ghost" data-arc="close" type="button">Back to maths</button></div>
-   <p class="mini">Keys: arrows (or WASD) to move, Space to fire, P to pause. Tablets: use the buttons under the game${gameId==='maze'?' or swipe on the maze':['snake','hopper'].includes(gameId)?' or swipe on the game':gameId==='bricks'?' or drag on the game':''}.</p></div>`);}
+   <p class="mini">Keys: arrows (or WASD) to move, Space to fire, P to pause. 🎮 Game controller: stick or D-pad to move, A to fire, START to pause. Tablets: use the buttons under the game${gameId==='maze'?' or swipe on the maze':['snake','hopper'].includes(gameId)?' or swipe on the game':gameId==='bricks'?' or drag on the game':''}.</p></div>`);}
  function playersHTML(){if(stats.arcade&&stats.arcade.twoP)stats.arcade.twoP.on=false;return '';const tp=stats.arcade.twoP,on=tp.on,mode=modeOf(gameId),others=(typeof Storage!=='undefined'?Storage.profiles():[]).map(p=>p.name).filter(n=>n!==playerName());
   return `<div class="arc-players"><button class="arc-pl${on?'':' on'}" data-pl="1" type="button">👤 1 player</button><button class="arc-pl${on?' on':''}" data-pl="2" type="button">👥 2 players</button></div>${on?`<div class="arc-p2"><span class="hp1">P1: <b>${esc(playerName())}</b></span><label class="hp2">P2: <input id="p2Name" list="p2List" value="${esc(tp.p2)}" maxlength="16" aria-label="Player 2 name"></label><datalist id="p2List">${others.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
    <p class="mini">${mode==='none'?'<b>This game is for one player</b> — it keeps your own saved career.':mode==='sim'?'<b>Play together at the same time.</b> P1: W A S D + Space · P2: arrow keys + Enter. On a tablet each player has their own buttons.':'<b>Take turns:</b> Player 1 plays a game, then Player 2. The highest score wins!'}</p>`:''}`;}
@@ -161,7 +194,7 @@ const Arcade=(()=>{
   card(`<div class="arc-card"><div class="arc-big">${why==='time'?'⏱️':why==='gameover'?'💥':'🏁'}</div><h3>${why==='time'?'Full time!':why==='gameover'?'Game over!':'Game stopped'}</h3><p>${nm}: <b class="arc-score">${game.score.toLocaleString('en-GB')}</b> points · ${game.levelName} ${game.level}${best?'<br>🏆 <b>New high score!</b>':''}</p>${tableHTML(key,[{n:playerName().slice(0,16),s:game.score}])}
    ${admin?'':more?`<p>⏱️ <b>${fmt(sessLeft())}</b> left in this session — play again or try another game!</p><p class="mini">Leaving now? Any unplayed time ${stats.arcade.settings.carry?'is saved for next time':'is not saved (carry-over is switched off)'}.</p>`:`<p class="mini">Arcade time left today: <b>${fmt(st.dayLeft)}</b>${st.earned!==null?` (earned: ${fmt(Math.max(0,st.earned-st.usedDay))})`:''}${st.breakLeft?` · next game after a <b>${Math.ceil(st.breakLeft/60)}-minute</b> break`:''}.</p><p>🧠 Back to the maths — every question earns more arcade time!</p>`}
    <div class="actions" style="justify-content:center">${admin||more?'<button class="secondary" data-arc="again" type="button">🔄 Play again</button><button class="ghost" data-arc="menu" type="button">🎮 Other games</button>':''}<button class="primary" data-arc="close" type="button">Back to maths</button></div></div>`);}
- function open(opts={}){admin=!!opts.admin;if(!admin&&!(window.APP_CONFIG&&window.APP_CONFIG.arcade))return false;if(!admin&&typeof Family!=='undefined'){const why=Family.arcadeBlock();if(why){Family.blockedCard(why);return false;}}arcadeOpen=true;view='menu';
+ function open(opts={}){admin=!!opts.admin;if(!admin&&!(window.APP_CONFIG&&window.APP_CONFIG.arcade))return false;if(!admin&&typeof Family!=='undefined'){const why=Family.arcadeBlock();if(why){Family.blockedCard(why);return false;}}arcadeOpen=true;view='menu';gpStart();
   const d=dlg();if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');
   if(admin)menu(null);else{const st=arcadeStatus(stats);(sess||st.canPlay)?menu(st):locked(st);}return true;}
  function close(){if(dlg().classList.contains('arc-full'))setFull(false);closeRetro();if(view==='game')finish('stopped');endSession('left');view='menu';arcadeOpen=false;const d=dlg();if(d.close)d.close();else d.removeAttribute('open');}
@@ -180,5 +213,5 @@ const Arcade=(()=>{
   window.addEventListener('keyup',e=>{keys[e.key]=false;if(arcadeOpen&&view==='game'&&game&&game.onKey)game.onKey('up',e.key,e.code);if(K2[e.key]){const[p,k]=K2[e.key];keysP[p][k]=false;}});window.addEventListener('resize',()=>{if(view==='game')fit();});
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&dlg().classList.contains('arc-full')){dlg().classList.remove('arc-full');const b=get('arcFullBtn');if(b)b.textContent='⛶ Full screen';}setTimeout(fit,60);}));
   dlg().addEventListener('close',()=>{dlg().classList.remove('arc-full');});document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'&&view==='game'){if(game&&game.onPause)game.onPause('open');else paused=true;}});}
- return{init,open,close,status:()=>({view,played,cap,admin,mp:mp&&{...mp},sessLeft:sessLeft(),bank:stats.arcade.bank.secs,game:gameId,score:game&&game.score,full:dlg().classList.contains('arc-full')}),_game:()=>game};
+ return{init,open,close,status:()=>({view,played,cap,admin,mp:mp&&{...mp},sessLeft:sessLeft(),bank:stats.arcade.bank.secs,game:gameId,score:game&&game.score,full:dlg().classList.contains('arc-full')}),_game:()=>game,_pad:()=>({focus:gpFocus,paused:game&&game.onPause?!!game.paused:paused,gp:{...gp},gpP:gpP.map(x=>({...x}))})};
 })();

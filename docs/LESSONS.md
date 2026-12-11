@@ -133,6 +133,10 @@ From building Apollo's Maths Missions (Nov 2026). Starlane-specific lessons are 
     and the post box hides its picture button once a link preview is attached (and the box opened from the profile
     page may have none). Start from Home → Media, add the pictures, then paste the text; put extra links in the first
     comment. Pictures and a video can't go in the same post.
+57. **"The controller doesn't work in ApolloMaths" meant the built-in games.** 2.91 added the controller to the
+    Retro Arcade and Starlane (their own sites) but not to the 11 games built into this app, which look much the
+    same. Check every door a child can open. Chromium reads gamepads in same-origin frames as well as the top page
+    (no frame-focus rule), so the framed sites were fine. (11 Dec 2026)
 56. **Two test rigs on one port.** The Starlane rig and this rig both serve on 8765; running them at the same time,
     the second one fails to start or tests the wrong files. Run one at a time, or give one `RIG_PORT=8766`.
     (11 Dec 2026)
