@@ -1,7 +1,25 @@
 {
- "version": "2.90",
- "date": "27 November 2026",
+ "version": "2.91",
+ "date": "11 December 2026",
  "releases": [
+  {
+   "v": "2.91",
+   "date": "11 December 2026",
+   "kids": [
+    "👾 The Secret Arcade has a new door: the Retro Arcade, with the original games and their AI-enhanced versions (new ones appear over time)",
+    "🎮 Game controllers work in the Retro Arcade and in Starlane"
+   ],
+   "tags": [
+    "new",
+    "parents"
+   ],
+   "items": [
+    "👾 New arcade tile, Retro Arcade: opens stuartokin.github.io/RetroArcade full screen inside the arcade, with ◀ Back to return. The same unlock rules, earned time and session limits apply as for every other game; when time runs out it closes.",
+    "🛡️ Grown-ups → Admin → Rules: “Retro Arcade: allow the AI-enhanced games” (on by default). An AI changes those games every week and no person checks them first; switch it off and only the original games show.",
+    "⏱️ Time spent in Starlane or the Retro Arcade now shows in the parent’s Arcade time column (it already counted against the play limits).",
+    "🎮 Game controllers: in the Retro Arcade (D-pad or stick to move, A fire, B second button, START pause, SELECT for settings) and Starlane (Pause → Controls → 🎮 GAME CONTROLLER to change buttons or invert the sticks)."
+   ]
+  },
   {
    "v": "2.90",
    "date": "27 November 2026",
@@ -142,22 +160,6 @@
    ],
    "items": [
     "🎯 Focus areas follow the exam automatically — when the app opens and whenever the exam changes — until a grown-up chooses their own in Grown-ups → Focus areas. The Focus areas tab says which it is, and “↺ Follow the exam again” goes back to automatic."
-   ]
-  },
-  {
-   "v": "2.81",
-   "date": "15 November 2026",
-   "kids": [
-    "🎯 When your exam changes, your questions, Focus Zone and today’s plan change with it straight away"
-   ],
-   "tags": [
-    "parents",
-    "fix"
-   ],
-   "items": [
-    "🎓 Changing the exam in Grown-ups → Plan now refreshes the child’s page at once: the question on screen is replaced by one from the new exam, focus topics move to the new exam (unless you chose your own), and today’s plan, Next best thing and the mock length follow. A mock in progress starts again at the new exam’s length.",
-    "🔧 The Fix-it list no longer brings back question types from a different exam.",
-    "📱 On phones and tablets the exam plan shows one card per test (no sideways scrolling), and on phones the dashboard tabs sit in one scrolling strip so the content has room."
    ]
   }
  ]

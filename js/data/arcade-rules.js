@@ -1,7 +1,7 @@
 'use strict';
 // DATA + LOGIC: arcade limits and unlock rules, and safe hashing for the secret words and admin PIN. Pure functions — no DOM.
 // Every hidden game (keep in step with GAME_LIST in js/games.js). Their high scores and play records are saved.
-const ARCADE_GAMES=['invaders','maze','meteor','guardian','ladder','racer','snake','pinball','bricks','hopper','blocks','starlane'];
+const ARCADE_GAMES=['invaders','maze','meteor','guardian','ladder','racer','snake','pinball','bricks','hopper','blocks','starlane','retro'];
 const ARCADE_DEFAULTS={
  enabled:true,            // this player may use the arcade
  mode:'earned',           // 'earned' = play time is earned from learning; 'fixed' = a set daily allowance once unlocked
@@ -21,6 +21,7 @@ const ARCADE_DEFAULTS={
  bonusDay:'',bonusMins:0, // one-off extra minutes for a given day
  carry:true,              // unplayed arcade time is saved for the next session
  maxCarryMins:15,         // ... up to this many minutes
+retroAI:true,            // Retro Arcade: the AI-enhanced versions (changed every week by an AI, not checked by a person first) may be played
  resumeMins:15            // session clock: reopening the app within this many minutes carries on the same session (0 = always a new session)
 };
 const DEFAULT_WORDS={kid:'c19fe337aa0cd1ebc4ba00f0d16d83be47e9b047e0e61690e268088325092a7b',admin:'f9b0a0d3973f9bdda31247106c402194cce6f9313eae3e6e3d070e33383b7b1f',kidNum:'cdc6e04cd9378ade38d889c3c5824d2c8b26f2af384040007af60674adcae5c3',adminNum:'c861320498ae661f62dffcf04d9b48de24872d644ed58277050e860b4ecdb96b'}; // hashes only
@@ -42,7 +43,7 @@ const pinHash=(pin,salt)=>sha256('apollo-maths-pin|'+salt+'|'+String(pin).replac
 // ---- settings & usage (stored per player in stats.arcade) ----
 function cleanArcade(s){const a=s.arcade&&typeof s.arcade==='object'?s.arcade:{},st=a.settings&&typeof a.settings==='object'?a.settings:{},d=ARCADE_DEFAULTS,n=(v,min,max,fb)=>{v=+v;return Number.isFinite(v)?Math.min(max,Math.max(min,Math.round(v))):fb;},t=v=>/^\d{2}:\d{2}$/.test(v)?v:null;
  const S={enabled:st.enabled===undefined?d.enabled:!!st.enabled,mode:st.mode==='fixed'?'fixed':'earned',earnPer:n(st.earnPer,1,20,d.earnPer),unlockMins:n(st.unlockMins,0,240,d.unlockMins),unlockCorrect:n(st.unlockCorrect,0,200,d.unlockCorrect),unlockFocus:n(st.unlockFocus,0,200,d.unlockFocus),needLesson:!!st.needLesson,needPlan:!!st.needPlan,
-  sessionMins:n(st.sessionMins,1,120,d.sessionMins),breakMins:n(st.breakMins,0,600,d.breakMins),dayMins:n(st.dayMins,0,600,d.dayMins),weekMins:n(st.weekMins,0,3000,d.weekMins),days:Array.isArray(st.days)&&st.days.length===7?st.days.map(x=>x?1:0):d.days.slice(),from:t(st.from)||d.from,to:t(st.to)||d.to,examLock:st.examLock===undefined?d.examLock:!!st.examLock,bonusDay:isDay(st.bonusDay)?st.bonusDay:'',bonusMins:n(st.bonusMins,0,240,0),carry:st.carry===undefined?d.carry:!!st.carry,maxCarryMins:n(st.maxCarryMins,0,240,d.maxCarryMins),resumeMins:n(st.resumeMins,0,240,d.resumeMins)};
+  sessionMins:n(st.sessionMins,1,120,d.sessionMins),breakMins:n(st.breakMins,0,600,d.breakMins),dayMins:n(st.dayMins,0,600,d.dayMins),weekMins:n(st.weekMins,0,3000,d.weekMins),days:Array.isArray(st.days)&&st.days.length===7?st.days.map(x=>x?1:0):d.days.slice(),from:t(st.from)||d.from,to:t(st.to)||d.to,examLock:st.examLock===undefined?d.examLock:!!st.examLock,bonusDay:isDay(st.bonusDay)?st.bonusDay:'',bonusMins:n(st.bonusMins,0,240,0),carry:st.carry===undefined?d.carry:!!st.carry,maxCarryMins:n(st.maxCarryMins,0,240,d.maxCarryMins),resumeMins:n(st.resumeMins,0,240,d.resumeMins),retroAI:st.retroAI===undefined?d.retroAI:!!st.retroAI};
  const used={};const u=a.used&&typeof a.used==='object'?a.used:{};for(const k of Object.keys(u).filter(isDay).sort().slice(-60))used[k]=n(u[k],0,86400,0);
  s.arcade={settings:S,used,plays:(Array.isArray(a.plays)?a.plays:[]).slice(-200).filter(p=>p&&typeof p==='object').map(p=>({t:num(p.t),secs:n(p.secs,0,86400,0),score:n(p.score,0,1e7,0),theme:p.theme==='classic'?'classic':'player',game:ARCADE_GAMES.includes(p.game)?p.game:'invaders',wave:n(p.wave,1,999,1),end:str(p.end,12)})),
   lastEnd:num(a.lastEnd),looks:Object.fromEntries(Object.entries(a.looks&&typeof a.looks==='object'?a.looks:{}).filter(([k,v])=>typeof k==='string'&&k.length<20&&(v==='player'||v==='classic'))),high:Object.fromEntries(['player','classic',...ARCADE_GAMES.slice(1)].map(k=>[k,n((a.high||{})[k],0,1e9,0)])),bank:{secs:n((a.bank||{}).secs,0,14400,0),day:isDay((a.bank||{}).day)?a.bank.day:''},theme:a.theme==='classic'?'classic':'player',game:ARCADE_GAMES.includes(a.game)?a.game:'invaders',mute:!!a.mute,crt:a.crt===undefined?true:!!a.crt,twoP:{on:!!(a.twoP&&a.twoP.on),p2:(a.twoP&&typeof a.twoP.p2==='string'&&a.twoP.p2.trim().slice(0,16))||'Player 2'},

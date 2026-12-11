@@ -5,6 +5,9 @@ let arcadeOpen=false;
 // Starlane Trader now lives on its own site (stuartokin.github.io/Starlane); the arcade lists it and opens it there.
 if(typeof GAME_LIST!=='undefined'&&!GAME_LIST.some(g=>g.id==='starlane'))GAME_LIST.push({id:'starlane',name:'Starlane Trader',icon:'🪐',desc:'Trade, fight and explore a whole galaxy. Your career is saved!',two:'none'});
 if(typeof GAMES!=='undefined'&&!GAMES.starlane)GAMES.starlane=()=>null;
+// Retro Arcade (stuartokin.github.io/RetroArcade): the original and AI-enhanced retro games, and any the AI adds later.
+if(typeof GAME_LIST!=='undefined'&&!GAME_LIST.some(g=>g.id==='retro'))GAME_LIST.push({id:'retro',name:'Retro Arcade',icon:'👾',desc:'Original and AI-enhanced retro games. New ones appear over time!',two:'none'});
+if(typeof GAMES!=='undefined'&&!GAMES.retro)GAMES.retro=()=>null;
 const Arcade=(()=>{
  let sess=null,mp=null,keysP=[{},{}],latchP=[{},{}],padP=[{},{}],latch={},cv,ctx,raf=0,view='menu',admin=false,cap=0,played=0,last=0,paused=false,keys={},pad={l:false,r:false,u:false,d:false,f:false},game=null,gameId='invaders',avImg=null,ac=null;
  const dlg=()=>get('arcade');
@@ -45,8 +48,8 @@ const Arcade=(()=>{
  function menu(st){gameId=stats.arcade.game||'invaders';const H=stats.arcade.high,t=lookOf(gameId);
   card(`<div class="arc-card"><h3>${admin?'🕹️ Arcade (admin — no limits)':'🕹️ You unlocked the Secret Arcade!'}</h3>
    ${admin?'':sess?`<p>⏱️ <b>${fmt(sessLeft())}</b> left in this session.</p>`:`<p>You can play for <b>${fmt(st.sessionSecs)}</b> now${st.bank?` (including <b>${fmt(st.bank)}</b> saved from last time 🎁)`:''}. Left today: <b>${fmt(st.dayLeft)}</b> · this week: <b>${fmt(st.weekLeft)}</b>${st.earned!==null?` · earned so far today: <b>${fmt(Math.max(0,st.earned-st.usedDay))}</b>`:''}.</p>`}
-   <div class="arc-games">${GAME_LIST.map(g=>`<button class="arc-gm${g.id===gameId?' on':''}" data-game="${g.id}" type="button"><span>${g.icon}</span><b>${g.name}</b><small>${g.desc}</small><em>🏆 ${(g.id==='invaders'?Math.max(H.player,H.classic):H[g.id]||0).toLocaleString('en-GB')}</em></button>`).join('')}</div>
-   ${gameId!=='starlane'?`<div class="arc-themes"><button class="arc-theme${t==='player'?' on':''}" data-theme="player" type="button"><span>🧍${typeof Student!=='undefined'&&Student.themeEm?Student.themeEm():'⚽'}</span><b>My player</b></button><button class="arc-theme classic${t==='classic'?' on':''}" data-theme="classic" type="button"><span>👾</span><b>Classic</b></button></div>`:''}
+   <div class="arc-games">${GAME_LIST.map(g=>`<button class="arc-gm${g.id===gameId?' on':''}" data-game="${g.id}" type="button"><span>${g.icon}</span><b>${g.name}</b><small>${g.desc}</small>${g.id==='retro'?'<em>🆕 Original + AI</em>':`<em>🏆 ${(g.id==='invaders'?Math.max(H.player,H.classic):H[g.id]||0).toLocaleString('en-GB')}</em>`}</button>`).join('')}</div>
+   ${!REMOTE_GAMES.includes(gameId)?`<div class="arc-themes"><button class="arc-theme${t==='player'?' on':''}" data-theme="player" type="button"><span>🧍${typeof Student!=='undefined'&&Student.themeEm?Student.themeEm():'⚽'}</span><b>My player</b></button><button class="arc-theme classic${t==='classic'?' on':''}" data-theme="classic" type="button"><span>👾</span><b>Classic</b></button></div>`:''}
    ${playersHTML()}
    <div class="actions" style="justify-content:center"><button class="primary" data-arc="start" type="button">▶️ Play ${GAME_LIST.find(g=>g.id===gameId).name}${stats.arcade.twoP.on&&modeOf(gameId)!=='none'?' (2 players)':''}</button><button class="ghost" data-arc="mute" type="button">${stats.arcade.mute?'🔇 Sound off':'🔊 Sound on'}</button><button class="ghost" data-arc="full" type="button" id="arcFullBtn">${dlg().classList.contains('arc-full')?'🗗 Exit full screen':'⛶ Full screen'}</button><button class="ghost" data-arc="close" type="button">Back to maths</button></div>
    <p class="mini">Keys: arrows (or WASD) to move, Space to fire, P to pause. Tablets: use the buttons under the game${gameId==='maze'?' or swipe on the maze':['snake','hopper'].includes(gameId)?' or swipe on the game':gameId==='bricks'?' or drag on the game':''}.</p></div>`);}
@@ -87,9 +90,28 @@ const Arcade=(()=>{
     o.querySelector('#slRetry').onclick=()=>openRemoteStarlane();o.querySelector('#slBack').onclick=()=>{closeRemote();view='menu';menu(admin?null:arcadeStatus(stats));};return;}
    // play time keeps counting while Starlane runs on its own site
    if(ok&&!admin){played+=1;if(played>=cap){try{f.contentWindow.StarlaneSite.forceExit();}catch(e){}closeRemote();endSession('time');locked(arcadeStatus(stats));}}},1000);}
+ // ---------------- Retro Arcade, played from its own site (stuartokin.github.io/RetroArcade) ----------------
+ // Opened full screen in a frame. ApolloMaths lends it window.RetroHost: allowAI (the grown-ups' switch in Admin → Rules;
+ // off = only the original games) and exit(). Play time counts as arcade time, as for Starlane.
+ const REMOTE_GAMES=['starlane','retro'];
+ let raTimer=0;
+ function remoteRetro(){return !(window.APP_CONFIG&&window.APP_CONFIG.retroRemote===false)&&/^https?:/.test(location.protocol);}
+ function closeRetro(){clearInterval(raTimer);const o=document.getElementById('raRemote');if(o)o.remove();window.RetroHost=null;}
+ function openRemoteRetro(){closeRetro();view='remote';
+  const back=()=>{closeRetro();view='menu';menu(admin?null:arcadeStatus(stats));};
+  window.RetroHost={version:1,allowAI:admin||stats.arcade.settings.retroAI!==false,name:playerName(),exit:back};
+  const o=document.createElement('div');o.id='raRemote';o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#07081a;display:flex;align-items:center;justify-content:center';
+  const f=document.createElement('iframe');f.src=new URL('../RetroArcade/',location.href).href;f.title='Retro Arcade';f.allow='fullscreen; autoplay; gamepad';f.style.cssText='border:0;width:100%;height:100%;display:block';o.appendChild(f);dlg().appendChild(o);
+  let ok=false;const t0=Date.now();
+  raTimer=setInterval(()=>{let ready=false;try{const w=f.contentWindow;ready=!!(w&&((w.ARCADE_HOME&&w.ARCADE_HOME.ready)||(w.PLAY&&w.PLAY.ready)));}catch(e){}
+   if(ready&&!ok){ok=true;try{f.focus();}catch(e){}}
+   if(!ok&&Date.now()-t0>9000){clearInterval(raTimer);o.innerHTML=`<div style="color:#fff;text-align:center;font:16px system-ui;max-width:420px;padding:20px"><h3 style="color:#ffe45e">The Retro Arcade can’t be reached right now</h3><p>Check the internet connection, then try again.</p><p><button id="raRetry" type="button">Try again</button> <button id="raBack" type="button">Back</button></p></div>`;
+    o.querySelector('#raRetry').onclick=()=>openRemoteRetro();o.querySelector('#raBack').onclick=back;return;}
+   if(ok&&!admin){played+=1;if(played>=cap){closeRetro();endSession('time');locked(arcadeStatus(stats));}}},1000);}
  function start(){if(!admin){if(!sess){const st=arcadeStatus(stats);if(!st.canPlay){locked(st);return;}sess={cap:st.sessionSecs,played:0,carried:st.bank};if(stats.arcade.bank.secs){stats.arcade.bank={secs:0,day:''};save(false);}}
   if(sessLeft()<10){endSession('time');locked(arcadeStatus(stats));return;}}
   cap=admin?Infinity:sessLeft();played=0;paused=false;keys={};Object.keys(pad).forEach(k=>pad[k]=false);
+  if(gameId==='retro'){if(remoteRetro())openRemoteRetro();else{view='menu';card(`<div class="arc-card"><h3>👾 Retro Arcade</h3><p>The Retro Arcade opens from its own website, so it needs the internet and the app opened from <b>stuartokin.github.io</b>.</p><div class="actions" style="justify-content:center"><button class="primary" data-arc="menu" type="button">◀ Other games</button></div></div>`);}return;}
   if(gameId==='starlane'){if(remoteStarlane())openRemoteStarlane();else{view='menu';card(`<div class="arc-card"><h3>🪐 Starlane Trader</h3><p>Starlane opens from its own website, so it needs the internet and the app opened from <b>stuartokin.github.io</b>.</p><div class="actions" style="justify-content:center"><button class="primary" data-arc="menu" type="button">◀ Other games</button></div></div>`);}return;}
   if(gameId!=='starlane'&&(gameId==='invaders'||lookOf(gameId)==='player')){avImg=new Image();avImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawAvatar(stats.avatar,{scene:false}));}
   keysP=[{},{}];latchP=[{},{}];padP=[{},{}];
@@ -142,7 +164,7 @@ const Arcade=(()=>{
  function open(opts={}){admin=!!opts.admin;if(!admin&&!(window.APP_CONFIG&&window.APP_CONFIG.arcade))return false;if(!admin&&typeof Family!=='undefined'){const why=Family.arcadeBlock();if(why){Family.blockedCard(why);return false;}}arcadeOpen=true;view='menu';
   const d=dlg();if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');
   if(admin)menu(null);else{const st=arcadeStatus(stats);(sess||st.canPlay)?menu(st):locked(st);}return true;}
- function close(){if(dlg().classList.contains('arc-full'))setFull(false);if(view==='game')finish('stopped');endSession('left');view='menu';arcadeOpen=false;const d=dlg();if(d.close)d.close();else d.removeAttribute('open');}
+ function close(){if(dlg().classList.contains('arc-full'))setFull(false);closeRetro();if(view==='game')finish('stopped');endSession('left');view='menu';arcadeOpen=false;const d=dlg();if(d.close)d.close();else d.removeAttribute('open');}
  function onClick(e){const b=e.target.closest('button');if(!b||!dlg().contains(b))return;const a=b.dataset.arc;
   if(b.dataset.game){stats.arcade.game=b.dataset.game;save(false);menu(admin?null:arcadeStatus(stats));return;}
   if(b.dataset.theme){setLook(gameId,b.dataset.theme);save(false);menu(admin?null:arcadeStatus(stats));return;}

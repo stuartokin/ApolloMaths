@@ -116,6 +116,10 @@ The whole key stages / SATs / GCSE programme (2.83–2.90) is written up in `doc
 - **Stuart's to-do list for questions and Starlane content** is at the top of the Starlane repo's `docs/ROADMAP.md`
   (19 Nov 2026).
 
+- **Retro Arcade inside the arcade (Stuart, 11 Dec 2026):** a tile opens the Retro Arcade site (original and
+  AI-enhanced games, and anything added later); the built-in 11 games stay too. A grown-ups' switch (Admin → Rules)
+  can hide the AI-enhanced versions, on by default. Controllers are supported in the Retro Arcade and Starlane.
+
 ## Done
 
 - **27 Nov 2026 (2.89)**: GCSE Higher and all boards — GCSE complete.

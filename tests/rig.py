@@ -4,8 +4,8 @@ Serves the ApolloMaths repo (and, if present, the Starlane repo next to it) on a
 so both run exactly as on stuartokin.github.io (http://localhost:PORT/ApolloMaths/ and /Starlane/),
 then drives them in headless Chromium with Playwright.
 
-Locations: APOLLO_ROOT (default: the folder above tests/) and STARLANE_ROOT (default: a folder called
-Starlane next to this repo). No secrets are stored here: family codes are set per device, never in the repo.
+Locations: APOLLO_ROOT (default: the folder above tests/), STARLANE_ROOT and RETRO_ROOT (default: folders called
+Starlane and RetroArcade next to this repo). No secrets are stored here: family codes are set per device, never in the repo.
 """
 import os, sys, threading, http.server, socketserver, tempfile, functools, asyncio, json, pathlib
 
@@ -13,6 +13,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 APOLLO = pathlib.Path(os.environ.get('APOLLO_ROOT', HERE.parent)).resolve()
 STARLANE = pathlib.Path(os.environ.get('STARLANE_ROOT', APOLLO.parent / 'Starlane')).resolve()
 HAS_STARLANE = (STARLANE / 'index.html').exists()
+RETRO = pathlib.Path(os.environ.get('RETRO_ROOT', APOLLO.parent / 'RetroArcade')).resolve()
+HAS_RETRO = (RETRO / 'play.html').exists()   # the Retro Arcade with play.html (the controller frame, Dec 2026)
 OUT = HERE / 'out'                      # screenshots land here (ignored by git)
 PORT = int(os.environ.get('RIG_PORT', '8765'))
 BASE = f'http://localhost:{PORT}'
@@ -25,6 +27,7 @@ def serve():
     root = pathlib.Path(tempfile.mkdtemp(prefix='starlane-rig-'))
     (root / 'ApolloMaths').symlink_to(APOLLO)
     if HAS_STARLANE: (root / 'Starlane').symlink_to(STARLANE)
+    if HAS_RETRO: (root / 'RetroArcade').symlink_to(RETRO)
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
     socketserver.TCPServer.allow_reuse_address = True

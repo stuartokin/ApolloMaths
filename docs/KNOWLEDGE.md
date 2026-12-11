@@ -57,7 +57,7 @@ Load order matters: data first, then rendering, storage, features, `app.js`, the
 | Storage & players | `js/storage.js`, `js/players.js`, `js/protect.js` | Profiles, per-player stats, progress files (File System Access API with auto-save on Chrome/Edge; download elsewhere), "Who's playing?", recycle bin |
 | Family & Admin | `js/family.js`, `js/admin.js`, `js/data/arcade-rules.js` | Parent passphrase (PBKDF2), child's secret word/number code, fair-play locks, Admin PIN, play-time rules |
 | Shop & character | `js/locker.js`, `js/data/shop.js`, `shop-extra.js`, `shop-themes.js` | 274 items (kits, hats, boots, extras, pets, scenes, celebrations, titles, frames, Maths Legends cards, skills); themed catalogues |
-| Arcade | `js/arcade.js`, `js/games.js`, `js/retro.js` | 11 original games + Starlane (opened from its site); My player / Classic per game; avatar drawn via `AVH()` |
+| Arcade | `js/arcade.js`, `js/games.js`, `js/retro.js` | 11 original games + Starlane and the Retro Arcade (each opened from its own site); My player / Classic per game; avatar drawn via `AVH()` |
 | Parent dashboard | `js/parent.js` (+ tabs in `exams.js`, `student.js`) | Grouped tabs, summary cards, find box |
 | Layout & theme | `js/hub.js`, `js/student.js`, `js/themes.js`, `css/app.css` | Five areas, side rail, slim header, save button, themes |
 | Stages layer | `js/stages.js` (loaded last) | Wraps `drawTopics` (hides weight-0 topics), `newQuestion` (a weight-0 chosen topic falls back to mixed; starts the per-question countdown), `examMock` (the chosen paper, `#paperPick`), `randomTopic` (mocks keep to the paper's topics), `record`/`finishSession` (marks), `setMode` |
@@ -204,6 +204,16 @@ names follow the theme (e.g. Pony Derby). No two-player mode and no CRT switch s
 `window.StarlaneHost` v1 (profile, saves into `stats.arcade.saves.starlane`, `question()` from the child's exam,
 `report()` into `stats.slMaths`, `requestTest()` passphrase, `exit()`). Full details: the Starlane repo's
 `docs/KNOWLEDGE.md` §6. It needs http(s) — opened as a local file the arcade shows a message instead.
+
+**Retro Arcade** (2.91, tile id `retro`) opens `../RetroArcade/` (stuartokin.github.io/RetroArcade) the same way
+(`openRemoteRetro()`, overlay `#raRemote`), lending `window.RetroHost={version:1,allowAI,name,exit()}`. The Retro
+Arcade site shows ◀ Back (→ `exit()`), drops its off-site links, and with `allowAI:false` shows only the original
+games (no AI versions or log; its `play.html` refuses an AI game by address). `allowAI` is the per-player arcade
+setting `retroAI` (Admin → Rules; default on; admin play always allows). Play time counts like Starlane; since 2.91
+the time tracker counts `view==='remote'` (Starlane and Retro Arcade) as game time. Game controllers are handled
+inside the Retro Arcade and Starlane sites (their repos' docs); nothing here reads a controller. The built-in copies
+of the 11 games stay as they are (Stuart, 11 Dec 2026). Both sites share this origin, so they share
+`localStorage`: Retro Arcade keys start `retro`.
 
 ## 9. Releasing a version (the routine)
 

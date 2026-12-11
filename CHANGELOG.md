@@ -3,6 +3,15 @@
 Plain-English summary of each release. The technical detail of every version is in the README's changelog
 (`- **vX.Y:**` lines), and the in-app version history is `versionHistory` in `js/data/help.js`.
 
+## 2.91 — 11 December 2026
+- **Retro Arcade in the Secret Arcade**: a new 👾 tile opens the Retro Arcade site full screen, with the original
+  games and the AI-enhanced versions (and any new games the AI makes later). ◀ Back returns to the arcade menu. The
+  usual unlock rules, earned time and session limits apply.
+- **Grown-ups' switch**: Admin → Rules → "Retro Arcade: allow the AI-enhanced games" (on by default). Off: only the
+  original games show.
+- **Time in Starlane and the Retro Arcade** now appears in the parent's Arcade time column.
+- **Game controllers** work in the Retro Arcade and Starlane (set up in those sites).
+
 ## 2.90 — 27 November 2026
 - **Minus key on phones and tablets**: the number keypad on many devices (Samsung, iPad) has no minus sign, so a
   − key now sits beside the answer box on touch screens. Type 5, tap −, and it becomes −5.
