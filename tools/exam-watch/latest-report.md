@@ -1,4 +1,4 @@
-# Exam-watch report — 2026-12-31
+# Exam-watch report — 2027-01-01
 
 ## Official pages
 
@@ -6,20 +6,20 @@
 - ✏️ CHANGED — [Tiffin School — Year 7 admissions](https://www.tiffinschool.co.uk/admissions/year-7-admissions)
 - ✓ no change — [Tiffin School — admissions FAQs, entry September 2027 (PDF)](https://www.tiffinschool.co.uk/wp-content/uploads/2026/04/FREQUENTLY-ASKED-QUESTIONS-FAQs-Entry-Sept-2027.pdf)
 - ✓ no change — [Tiffin School admissions policy 2027–28 (test procedure, section 7)](https://www.tiffinschool.co.uk/wp-content/uploads/2026/09/Admissions-Policy-2027-28-Adopted-February-2026.pdf)
-- ✏️ CHANGED — [Quest Assessments — Tiffin familiarisation guidance](https://questassessments.com/parent-guidance-consortium/tiffin-11-plus)
-- ✓ no change — [The Tiffin Girls’ School — Year 7 admissions](https://www.tiffingirls.org/admissions/year-7/)
+- ✓ no change — [Quest Assessments — Tiffin familiarisation guidance](https://questassessments.com/parent-guidance-consortium/tiffin-11-plus)
+- ✏️ CHANGED — [The Tiffin Girls’ School — Year 7 admissions](https://www.tiffingirls.org/admissions/year-7/)
 - ✓ no change — [GL Assessment — free 11+ familiarisation materials](https://11plus.gl-assessment.co.uk/free-materials/)
-- ✏️ CHANGED — [Your local authority or consortium admissions pages (test dates and familiarisation papers)](https://www.gov.uk/schools-admissions)
-- ✓ no change — [ISEB — Common Pre-Test for families (dates and familiarisation)](https://www.iseb.co.uk/assessments/common-pre-tests/for-families/)
+- ✓ no change — [Your local authority or consortium admissions pages (test dates and familiarisation papers)](https://www.gov.uk/schools-admissions)
+- ✏️ CHANGED — [ISEB — Common Pre-Test for families (dates and familiarisation)](https://www.iseb.co.uk/assessments/common-pre-tests/for-families/)
 - 🔗 check by hand (the site blocks automated checks) — [Eton College — Year 9 (13+) admissions](https://www.etoncollege.com/admissions/year-9-13/)
 - ⚠️ could not read (403) — [Harrow School — Year 9 entry](https://www.harrowschool.org.uk/admissions/year-9-entry)
 - ⚠️ could not read (403) — [Harrow School — admissions process (Academic Scholarship past papers on its scholarships page)](https://www.harrowschool.org.uk/admissions/admissions-process)
-- ✓ no change — [ISEB — Common Entrance 13+ timetable](https://www.iseb.co.uk/ce-case-exam-dates/ce-13-exam-timetable/)
+- ✏️ CHANGED — [ISEB — Common Entrance 13+ timetable](https://www.iseb.co.uk/ce-case-exam-dates/ce-13-exam-timetable/)
 - ✓ no change — [GOV.UK — key stage 1 and key stage 2 test dates](https://www.gov.uk/guidance/key-stage-1-and-key-stage-2-test-dates)
 - ✓ no change — [GOV.UK — national curriculum assessments: practice materials (past papers)](https://www.gov.uk/government/collections/national-curriculum-assessments-practice-materials)
 - ✓ no change — [GOV.UK — KS2 mathematics test framework](https://www.gov.uk/government/publications/key-stage-2-mathematics-test-framework)
 - ✓ no change — [GOV.UK — multiplication tables check (collection)](https://www.gov.uk/government/collections/multiplication-tables-check)
-- ✏️ CHANGED — [AQA — GCSE Mathematics (8300)](https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8300)
+- ✓ no change — [AQA — GCSE Mathematics (8300)](https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8300)
 - ✓ no change — [Pearson Edexcel — GCSE Mathematics (1MA1)](https://qualifications.pearson.com/en/qualifications/edexcel-gcses/mathematics-2015.html)
 - ✓ no change — [OCR — GCSE Mathematics (J560)](https://www.ocr.org.uk/qualifications/gcse/mathematics-j560-from-2015/)
 - ✓ no change — [WJEC Eduqas — GCSE Mathematics](https://www.eduqas.co.uk/qualifications/mathematics-gcse/)
@@ -30,53 +30,65 @@
 
 ## Schools and tests
 
-**Short version:** I found no change to the maths format for Tiffin, the ISEB Pre-Test or Common Entrance. Several grammar areas are changing provider for the 2027 test. I couldn't find any official announcement of a selective school opening, closing or merging. My searches returned mostly tutor sites, so I've marked what I couldn't confirm from an official source.
+**Summary:** I found no change to the maths test format for any of the five profiles. The changes are mainly test providers for some 11+ areas, plus dates. I only found official sources for some points, and I've said where a claim rests on tutor sites.
 
-**Tiffin Stage 1 and 2 (no format change found)**
-- Tiffin says it works with Quest each year on 
-a bespoke test that changes annually
-. The [school's FAQ for 2027 entry](https://www.tiffinschool.co.uk/wp-content/uploads/2026/05/FREQUENTLY-ASKED-QUESTIONS-FAQs-Entry-Sept-2027-2nd-Version.pdf) also points to an example maths OMR sheet and illustrative test questions on its Admissions page.
-- The [adopted policy](https://www.tiffinschool.co.uk/wp-content/uploads/2026/09/Admissions-Policy-2027-28-Adopted-February-2026-1.pdf) says 
-Stage One is English and Maths, marked by computer
-.
-- The 2027-entry dates were Stage One on 2 October 2026 and Stage Two on 12 November 2026. The Stage Two date comes from a [tutor site](https://www.leadingtuition.co.uk/blog/tiffin-school-11-plus-complete-guide-2026), not the school.
-- I found no official 2028-entry dates. The [consultation draft](https://www.tiffinschool.co.uk/wp-content/uploads/2025/12/Tiffin-Admissions-Policy-2027-28-for-Consultation.pdf) mentions 1 October 2027, but that looks like a typo in a document for 2027 entry. Treat the 2028 dates as unconfirmed.
+**Tiffin Stage 1 and Stage 2**
+- **Format:** No change found. Tiffin's FAQ says it 
+works with Quest to create a bespoke test for Tiffin, which also changes annually
+. It also says the tests 
+assume the Year 5 National Curriculum
+. [Tiffin FAQ](https://www.tiffinschool.co.uk/wp-content/uploads/2026/05/FREQUENTLY-ASKED-QUESTIONS-FAQs-Entry-Sept-2027-2nd-Version.pdf)
+- **Published material:** 
+An example OMR sheet for the maths tests is on the Admissions page
+, and the school publishes illustrative questions. [Tiffin admissions](https://www.tiffinschool.co.uk/admissions/year-7-admissions/)
+- **Dates, 2027 entry:** Registration is closed and 
+test outcomes go out in early March 2027
+. [Tiffin admissions](https://www.tiffinschool.co.uk/admissions/year-7-admissions/) Tutor sites give Stage One as 2 October 2026 and Stage Two as 12 November 2026. [Leading Tuition](https://www.leadingtuition.co.uk/blog/tiffin-school-11-plus-complete-guide-2026)
+- **Dates, 2028 entry (boys):** A draft policy for consultation says 
+Stage One will be on or around Friday 1st October 2027
+. It is still a draft. [Draft policy](https://www.tiffinschool.co.uk/wp-content/uploads/2025/12/Tiffin-Admissions-Policy-2027-28-for-Consultation.pdf)
+- **Dates, 2028 entry (Girls'):** I found no official dates. A tutor site only says early October 2027 is "expected". [Atom Learning](https://www.atomlearning.com/blog/tiffin-girls-school-11-plus)
 
-**11+ grammar multiple choice (provider changes)**
-- **Kent:** Kent County Council 
-has appointed Quest Assessments (Atom Learning Ltd) as the new provider from 2027
-. It says there are 
-no changes to the delivery, structure, timing and purpose of the test
-. It also says familiarisation materials will follow. [KELSI](https://www.kelsi.org.uk/news-and-events/news/primary/new-provider-appointed-for-the-kent-test)
-- **Slough (Herschel, Langley, St Bernard's, Upton Court):** The consortium 
-has contracted Quest Assessments for the September 2027 exam
-. It says the 
-structure and format will be similar to the previous provider's
-. [Herschel](https://www.herschel.slough.sch.uk/admissions/year-7-admissions-2028/)
-- **Bexley, Wirral, Latymer:** The sources I found were unofficial, so check each council or school. They report Bexley moving to Quest ([Grammar School Pathway](https://grammarschoolpathway.co.uk/2026/02/18/bexley-moves-from-gl-assessments-to-quest-assessments/)). They report non-Catholic Wirral grammars moving to Quest ([Cognito](https://cognito.org/blog/cem-11-plus-guide-2026)). They also report Latymer proposing Quest from September 2027 ([Nitu Prep](https://nituprep.co.uk/news)).
+**11+ grammar (multiple choice)**
+- **Kent (changed):** The council has 
+appointed Quest Assessments as the new Kent Test provider from 2027
+. It says 
+delivery, structure, timing and purpose are unchanged
+, and familiarisation materials are 
+to follow in due course
+. [KELSI](https://www.kelsi.org.uk/news-and-events/news/primary/new-provider-appointed-for-the-kent-test)
+- **Slough (tutor source only):** It is reported to move from GL to Quest from the September 2027 test. [Think Smart](https://www.thinksmartacademy.co.uk/blog/gl-assessment-vs-cem-complete-11-plus-exam-board-comparison-for-parents/)
+- **Other areas (tutor sources only, not checked against official pages):**
+  - Wirral's non-Catholic grammars reportedly moved to Quest from the September 2026 test. [Cognito](https://cognito.org/blog/cem-11-plus-guide-2026)
+  - Trafford and Gloucestershire reportedly move to FSCE for 2027. [White Dot](https://whitedoteducation.com/insights/11-exam-changes-for-2027-quest-fsce-and-new-test-formats-explained)
+  - Latymer is reportedly 
+proposing Quest Assessments for its 11+ from September 2027
+. [Nitu Prep](https://nituprep.co.uk/news)
 
-**ISEB Common Pre-Test (no format change found)**
-- ISEB's [Pre-Tests page](https://www.iseb.co.uk/assessments/common-pre-tests/) describes four online, adaptive tests. The 2026-27 timeline is 
-portal opening 9 June 2026, live testing from 1 September 2026, and testing ending late May 2027
-.
-- A [tutor site](https://www.leadingtuition.co.uk/13-plus/iseb-pre-test/) says it checked ISEB's pages in October 2026 and found the format unchanged, with maths at 40 minutes and based on the curriculum up to the end of Year 5.
-- **Unverified:** one [tutor source](https://examberrypapers.co.uk/exam-information/iseb-common-pre-test-explained/) says St Paul's Girls' School moved Stage 1 to the Pre-Test from 2027 entry. I found no official confirmation.
+**ISEB Common Pre-Test**
+- **Dates:** The 2026-27 session runs 
+from 1 September 2026 to late May 2027
+. [ISEB](https://www.iseb.co.uk/assessments/common-pre-tests/)
+- **Familiarisation:** ISEB offers a 
+free Pre-Tests Walkthrough
+. [ISEB parents](https://pretests-parents.iseb.co.uk/)
+- **Format:** No change found. One tutor site says it checked ISEB's pages in October 2026 and found the format unchanged. [Leading Tuition](https://www.leadingtuition.co.uk/13-plus/iseb-pre-test/)
+- **Which schools use it:** A tutor site says 
+ISEB no longer publishes a public list of schools
+. It also lists 28 schools that it says have dropped the test. I couldn't verify that list, so check each school directly. [Prep4All](https://prep4all.co.uk/iseb-schools)
 
-**13+ Common Entrance and scholarship (no maths change found)**
-- ISEB's [2026-27 timetable](https://www.iseb.co.uk/ce-case-exam-dates/ce-13-exam-timetable/) gives sittings in 
-November 2026, January 2027 and June 2027
-, with written papers on 7–11 June 2027.
-- The maths specification dates from 
-November 2022 onwards
-. [ISEB syllabus](https://www.iseb.co.uk/wp-content/uploads/Syllabus-CE-CASE-Mathematics-Helvetica-_V7.1-1.pdf)
-- The [2026-27 regulations](https://www.iseb.co.uk/wp-content/uploads/CE-Examination-Regulations-2026-27.pdf) say 
-the scholarship maths paper may not use a calculator
-.
-- The CASE scholarship papers are the one thing that has changed. ISEB says 
-registration for CASE at 13+ has changed
-, but that doesn't affect the maths content. [ISEB CASE page](https://www.iseb.co.uk/assessments/common-entrance/case-information-for-schools/)
+**13+ Common Entrance / scholarship**
+- **Dates and maths papers:** The maths papers are unchanged (non-calculator, calculator, mental arithmetic, and the optional Additional paper). The 2027 sittings are 25–29 January and 7–11 June. [ISEB timetable](https://www.iseb.co.uk/ce-case-exam-dates/ce-13-exam-timetable/)
+- **2027-28 timetable:** ISEB 
+is reviewing the timetables during 2026-27 and will publish the 2027-28 dates in due course
+. [ISEB timetable](https://www.iseb.co.uk/ce-case-exam-dates/ce-13-exam-timetable/)
+- **CASE scholarship maths:** ISEB says its maths team leaders have 
+filtered some of the changes from the CE papers into the CASE papers
+, so candidates won't have seen those question styles before. [ISEB CASE](https://www.iseb.co.uk/assessments/common-entrance/case-information-for-schools/)
 
-**Not found:** any official notice of a selective school opening, closing, merging, or starting or stopping use of the Pre-Test.
+**School openings, closures or mergers:** I found none relevant to these profiles.
+
+**Suggested follow-up:** Check the Kent, Slough and Tiffin Girls' pages directly before changing any app content.
 
 
 ## Key dates
@@ -85,6 +97,6 @@ No new dates found this time.
 
 ## Proposed question generators
 
-- ✗ dropped a tiffin1/ratio generator: it failed the 50-run test or the second solve
-- ✗ dropped a tiffin1/percent generator: it failed the 50-run test or the second solve
-- ✗ dropped a tiffin1/algebra generator: it failed the 50-run test or the second solve
+- ✗ dropped a tiffin1/time generator: it failed the 50-run test or the second solve
+- ✗ dropped a ce13/percent generator: it failed the 50-run test or the second solve
+- ✗ dropped a iseb/sequences generator: it failed the 50-run test or the second solve
